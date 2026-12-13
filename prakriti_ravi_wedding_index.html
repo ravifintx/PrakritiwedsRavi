@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakriti weds Ravi | Royal Ram Mandir Wedding Invitation</title>
+  <style>
+    :root {
+      --bg-cream: #fbf5e6;
+      --gold: #c59b27;
+      --gold-dark: #9e7613;
+      --maroon: #5e1914;
+      --text-dark: #2c1e16;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(44, 30, 22, 0.75), rgba(44, 30, 22, 0.9)), url('assets/images/user_wedding.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      z-index: 1000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-title {
+      font-size: clamp(1.8rem, 7vw, 3.6rem);
+      color: #f6d365;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      max-width: 100%;
+      word-wrap: break-word;
+    }
+
+    .splash-date {
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+    }
+
+    .enter-btn {
+      background: transparent;
+      border: 2px solid #f6d365;
+      color: #f6d365;
+      padding: 12px 32px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .enter-btn:hover {
+      background: #f6d365;
+      color: var(--maroon);
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-img, .divider-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      margin-bottom: 28px;
+    }
+
+    /* Responsive Couple Names Layout so "Prakriti weds Ravi" fits any screen cleanly */
+    .couple-names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      padding: 0 10px;
+      margin: 18px auto;
+      color: var(--maroon);
+    }
+
+    .couple-name-line {
+      font-size: clamp(2rem, 8.5vw, 3.8rem);
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .weds-text {
+      font-style: italic;
+      font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+      color: var(--gold-dark);
+      display: block;
+      margin: 6px 0;
+    }
+
+    .sanskrit-shloka {
+      color: var(--maroon);
+      font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+      margin: 22px 0;
+      line-height: 1.8;
+    }
+
+    .invite-intro {
+      font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+      max-width: 640px;
+      margin: 18px auto;
+      padding: 0 8px;
+    }
+
+    .family-block {
+      margin: 18px auto;
+      max-width: 100%;
+      padding: 0 10px;
+    }
+
+    .person-name {
+      font-size: clamp(1.6rem, 6.5vw, 2.2rem);
+      font-weight: bold;
+      color: var(--maroon);
+      line-height: 1.2;
+    }
+
+    .parents-name {
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
+      color: var(--text-dark);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.7rem, 6vw, 2.3rem);
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold-dark);
+      margin-bottom: 30px;
+    }
+
+    /* Events Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .event-card {
+      background: #fffdf7;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 24px 18px;
+      box-shadow: 0 4px 15px rgba(197, 155, 39, 0.12);
+    }
+
+    .event-card h3 {
+      color: var(--maroon);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .event-date {
+      font-weight: 600;
+      color: var(--gold-dark);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .event-venue, .event-time {
+      font-size: 1.05rem;
+    }
+
+    /* Venue & RSVP */
+    .venue-box, .rsvp-box {
+      background: #fffdf7;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 30px 20px;
+      max-width: 580px;
+      margin: 20px auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 26px;
+      background-color: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-dark);
+    }
+
+    .rsvp-options {
+      text-align: left;
+      max-width: 340px;
+      margin: 18px auto;
+    }
+
+    .rsvp-options label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1.05rem;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: var(--maroon);
+      color: #f6d365;
+      padding: 16px 18px;
+      border-radius: 8px;
+      min-width: 85px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .time-box small {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <h1 class="splash-title">Prakriti weds Ravi</h1>
+    <p class="splash-date">9 March 2027</p>
+    <button class="enter-btn" onclick="enterSite()">Tap to Enter</button>
+  </div>
+
+  <!-- Hero & Invitation -->
+  <section>
+    <img src="assets/images/hero_mandir.jpg" alt="Ram Mandir Royal Wedding Entrance" class="hero-img">
+
+    <div class="sanskrit-shloka">
+      ॥ श्री गणेशाय नमः ॥<br>
+      वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>
+      निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+    </div>
+
+    <div class="couple-names">
+      <span class="couple-name-line">Prakriti</span>
+      <span class="weds-text">with</span>
+      <span class="couple-name-line">Ravi</span>
+    </div>
+
+    <p class="invite-intro">
+      With immense joy and happiness, our families invite you and your family to celebrate the wedding of their beloved children
+    </p>
+
+    <div class="family-block">
+      <div class="person-name">Prakriti</div>
+      <div class="parents-name">D/o. Mr. Bhola &amp; Mrs. Abha</div>
+    </div>
+
+    <div class="weds-text">with</div>
+
+    <div class="family-block">
+      <div class="person-name">Ravi</div>
+      <div class="parents-name">S/o. Mr. Preman &amp; Mrs. Geeta</div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section>
+    <img src="assets/images/peacocks_bridge.jpg" alt="Royal Peacocks on Sandstone Bridge" class="divider-img">
+    <h2 class="section-title">A Journey of Celebration</h2>
+    <p class="section-subtitle">Mark Your Calendars, We Can't Wait to Celebrate</p>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <h3>Haldi</h3>
+        <div class="event-date">8th March 2027, Monday</div>
+        <div class="event-venue">HOTEL O GATHABANDHAN</div>
+        <div class="event-time">11:00 AM Onwards</div>
+      </div>
+
+      <div class="event-card">
+        <h3>Sangeet &amp; Engagement</h3>
+        <div class="event-date">8th March 2027, Monday</div>
+        <div class="event-venue">HOTEL O GATHABANDHAN</div>
+        <div class="event-time">6:00 PM Onwards</div>
+      </div>
+
+      <div class="event-card">
+        <h3>Baraat Procession</h3>
+        <div class="event-date">9th March 2027, Tuesday</div>
+        <div class="event-venue">HOTEL O GATHABANDHAN</div>
+        <div class="event-time">7:00 PM Onwards</div>
+      </div>
+
+      <div class="event-card">
+        <h3>Grand Reception</h3>
+        <div class="event-date">9th March 2027, Tuesday</div>
+        <div class="event-venue">HOTEL O GATHABANDHAN</div>
+        <div class="event-time">8:00 PM Onwards</div>
+      </div>
+
+      <div class="event-card">
+        <h3>Wedding &amp; Pheras</h3>
+        <div class="event-date">9th March 2027, Tuesday</div>
+        <div class="event-venue">HOTEL O GATHABANDHAN</div>
+        <div class="event-time">Auspicious Muhurat</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venue Section -->
+  <section>
+    <h2 class="section-title">Looking Forward to See You</h2>
+    <div class="venue-box">
+      <h3 style="color: var(--maroon); font-size: 1.5rem; margin-bottom: 8px;">HOTEL O GATHABANDHAN</h3>
+      <p style="font-size: 1.1rem; margin-bottom: 10px;">All Wedding Celebrations &amp; Ceremonies</p>
+      <a href="https://maps.app.goo.gl/7rYqE2m9ancxgMCJA?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn-primary">Open in Google Maps</a>
+    </div>
+  </section>
+
+  <!-- RSVP Section -->
+  <section>
+    <div class="rsvp-box">
+      <h2 class="section-title" style="font-size: 1.8rem;">Please Confirm Your Presence</h2>
+      <div class="rsvp-options">
+        <label><input type="checkbox" name="event" value="Haldi (8 March)"> Haldi (8 March)</label>
+        <label><input type="checkbox" name="event" value="Sangeet & Engagement (8 March)"> Sangeet &amp; Engagement (8 March)</label>
+        <label><input type="checkbox" name="event" value="Baraat & Wedding (9 March)" checked> Baraat &amp; Wedding (9 March)</label>
+        <label><input type="checkbox" name="event" value="Grand Reception (9 March)" checked> Grand Reception (9 March)</label>
+      </div>
+      <input type="text" id="guest-name" class="rsvp-input" placeholder="Your Full Name" />
+      <input type="number" id="guest-count" class="rsvp-input" placeholder="No. of People" min="1" value="1" />
+      <br />
+      <button type="button" class="btn-primary" onclick="sendWhatsApp()">Send via WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- Countdown Section -->
+  <section>
+    <h2 class="section-title">The Countdown to Forever Begins</h2>
+    <p class="invite-intro">
+      Our families are excited that you are able to join us in celebrating what we hope will be one of the happiest days of our lives
+    </p>
+    <div class="countdown-grid">
+      <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+      <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>MINUTES</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>SECONDS</small></div>
+    </div>
+    <img src="assets/images/elephant_lotus_finale.jpg" alt="Royal Elephant in Lotus Pond" class="divider-img" style="margin-top: 40px;">
+  </section>
+
+  <script>
+    function enterSite() {
+      document.getElementById('splash-screen').classList.add('hidden');
+    }
+
+    const weddingDate = new Date("March 9, 2027 19:00:00").getTime();
+
+    const timer = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        return;
+      }
+
+      document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    function sendWhatsApp() {
+      const name = document.getElementById('guest-name').value.trim() || 'Guest';
+      const count = document.getElementById('guest-count').value || '1';
+      const checkedEvents = Array.from(document.querySelectorAll('input[name="event"]:checked'))
+        .map(cb => cb.value)
+        .join(', ');
+
+      const phone = "917903896164";
+      const message = `Namaste! I am ${name}. Confirming presence for ${count} guest(s) for Prakriti & Ravi's wedding events: ${checkedEvents || 'All Events'}.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
